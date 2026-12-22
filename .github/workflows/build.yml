@@ -25,6 +25,8 @@ jobs:
       - run: python tests/test_engine.py
         env: { PYTHONUTF8: "1" }
       - run: python packaging/build.py
+      - run: python packaging/smoke.py
+        env: { PYTHONUTF8: "1" }
       - if: runner.os == 'macOS'
         run: ditto -c -k --keepParent dist/BigSheet.app dist/BigSheet-Mac.zip
       - uses: actions/upload-artifact@v4

@@ -45,6 +45,9 @@ def main():
         time.sleep(0.02)
     window = webview.create_window("BigSheet", f"http://127.0.0.1:{port}/", width=1360, height=860, min_size=(760, 480), text_select=True)
 
+    print(f"port {port}")
+    window.events.loaded += lambda: print("window loaded")
+
     def pick():
         r = window.create_file_dialog(webview.FileDialog.OPEN, file_types=("Data files (*.xlsx;*.xlsm;*.xls;*.xlsb;*.ods;*.csv;*.tsv;*.txt;*.parquet;*.gz)", "All files (*.*)"))
         return str(r[0]) if r else None
