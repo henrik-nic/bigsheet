@@ -27,6 +27,11 @@ jobs:
       - run: python packaging/build.py
       - run: python packaging/smoke.py
         env: { PYTHONUTF8: "1" }
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: (Get-Item dist/BigSheet/BigSheet.exe).VersionInfo.ProductVersion
+      - if: runner.os == 'macOS'
+        run: /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" dist/BigSheet.app/Contents/Info.plist
       - if: runner.os == 'macOS'
         run: ditto -c -k --keepParent dist/BigSheet.app dist/BigSheet-Mac.zip
       - uses: actions/upload-artifact@v4
