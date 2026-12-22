@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>BigSheet</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <strong class="brand">BigSheet</strong>
+  <button id="open" class="primary">Open file</button>
+  <span class="sep"></span>
+  <button id="group" data-t>Group</button>
+  <button id="chart" data-t>Chart</button>
+  <button id="dashboard" data-t>Dashboard</button>
+  <button id="addcol" data-t>Add column</button>
+  <button id="copy" data-t>New table from this view</button>
+  <button id="undo" data-t>Undo edit</button>
+  <span class="grow"></span>
+  <input id="search" type="search" placeholder="Search all columns, press Enter" data-t>
+  <button id="export" data-t>Export</button>
+</header>
+<div id="chips"></div>
+<div id="banner" hidden></div>
+<main>
+  <section id="gridwrap">
+    <div id="grid" tabindex="0" role="grid" aria-label="Data">
+      <div id="head"></div><div id="body"><div id="cells"></div></div>
+      <div id="hscroll"><div></div></div>
+      <div id="vscroll"><div></div></div>
+    </div>
+    <div id="dash" hidden></div>
+    <div id="empty">
+      <h1>Open a file to get started</h1>
+      <p>Excel, CSV and Parquet files with millions of rows. Everything stays on this computer.</p>
+      <button class="primary" id="open2">Open file</button>
+    </div>
+  </section>
+  <aside id="panel" hidden></aside>
+</main>
+<div id="status"><span id="count"></span><span id="busy"></span><span class="grow"></span><span id="sel"></span></div>
+<nav id="tabs"></nav>
+<div id="menu" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/static/echarts.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

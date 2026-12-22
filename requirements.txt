@@ -1,0 +1,5 @@
+duckdb==2.0.1
+fastapi==0.168.4
+uvicorn==0.58.0
+python-calamine==0.11.0
+pyarrow==27.0.0

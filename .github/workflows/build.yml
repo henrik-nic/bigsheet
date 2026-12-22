@@ -1,0 +1,33 @@
+# Builds BigSheet for Windows and Mac. Start it by hand: Actions > Build BigSheet > Run workflow.
+name: Build BigSheet
+on:
+  workflow_dispatch:
+    inputs:
+      system:
+        description: Which app to build
+        type: choice
+        options: [Windows, Windows and Mac]
+        default: Windows
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.system == 'Windows' && '["windows-latest"]' || '["windows-latest", "macos-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r packaging/requirements-app.txt openpyxl==3.1.5
+      - run: python tests/test_engine.py
+        env: { PYTHONUTF8: "1" }
+      - run: python packaging/build.py
+      - if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/BigSheet.app dist/BigSheet-Mac.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BigSheet-${{ runner.os }}
+          path: ${{ runner.os == 'Windows' && 'dist/BigSheet' || 'dist/BigSheet-Mac.zip' }}
